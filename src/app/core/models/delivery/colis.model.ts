@@ -13,7 +13,7 @@ export interface ColisModel extends BaseStringModel {
   statut: ColisStatus;
   priorite: Priorite;
   expediteur:ClientModel;
-  livreur:DriverModel;
+  livreur?:DriverModel;
   destinataire:RecipientModel;
   products?: ProductModel[];
   zone:ZoneModel;
