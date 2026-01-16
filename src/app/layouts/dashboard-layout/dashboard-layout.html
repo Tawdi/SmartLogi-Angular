@@ -1,0 +1,117 @@
+<div class="min-h-screen bg-background flex">
+  <!-- Sidebar -->
+  <aside
+    [class.w-64]="sidebarOpen()"
+    [class.w-20]="!sidebarOpen()"
+    class="bg-white border-r border-gray-200 transition-all duration-300 flex flex-col">
+
+    <!-- Logo -->
+    <div class="h-16 flex items-center px-4 border-b border-gray-200">
+      <a routerLink="/dashboard" class="flex items-center space-x-3">
+        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+          <span class="text-white font-bold text-xl">SD</span>
+        </div>
+        @if (sidebarOpen()) {
+          <span class="text-xl font-bold text-gray-900">SDMS</span>
+        }
+      </a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 py-6 overflow-y-auto">
+      <ul class="space-y-1 px-3">
+        @for (item of filteredMenu(); track item.title) {
+          <li>
+            <a
+              [routerLink]="item.route"
+              routerLinkActive="bg-primary text-white"
+              [routerLinkActiveOptions]="{exact: false}"
+              class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors group"
+              [class.justify-center]="!sidebarOpen()">
+              <svg class="w-5 h-5 flex-shrink-0 group-[.bg-primary]:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" [attr.d]="item.icon"/>
+              </svg>
+              @if (sidebarOpen()) {
+                <span class="font-medium">{{ item.title }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <!-- User Section -->
+    <div class="border-t border-gray-200 p-4">
+      <div class="relative">
+        <button
+          (click)="toggleUserMenu()"
+          class="flex items-center space-x-3 w-full hover:bg-gray-100 rounded-lg p-2 transition-colors"
+          [class.justify-center]="!sidebarOpen()">
+          <div class="w-8 h-8 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
+            <span class="text-white font-semibold text-sm">{{ userName().charAt(0).toUpperCase() }}</span>
+          </div>
+          @if (sidebarOpen()) {
+            <div class="flex-1 text-left">
+              <p class="text-sm font-semibold text-gray-900">{{ userName() }}</p>
+              <p class="text-xs text-gray-500">{{ userRole() }}</p>
+            </div>
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+            </svg>
+          }
+        </button>
+
+        @if (userMenuOpen()) {
+          <div class="absolute bottom-full left-0 right-0 mb-2 bg-white rounded-lg shadow-lg border border-gray-200 py-2">
+            <a routerLink="/profile" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Profile</a>
+            <button
+              (click)="logout()"
+              class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50">
+              Logout
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center px-6">
+      <button
+        (click)="toggleSidebar()"
+        class="text-gray-500 hover:text-gray-700 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+
+<!--      <div class="ml-auto flex items-center space-x-4">-->
+<!--        &lt;!&ndash; Search &ndash;&gt;-->
+<!--        <div class="relative">-->
+<!--          <input-->
+<!--            type="text"-->
+<!--            placeholder="Search..."-->
+<!--            class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">-->
+<!--          <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">-->
+<!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>-->
+<!--          </svg>-->
+<!--        </div>-->
+
+<!--        &lt;!&ndash; Notifications &ndash;&gt;-->
+<!--        <button class="relative text-gray-500 hover:text-gray-700 transition-colors">-->
+<!--          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">-->
+<!--            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>-->
+<!--          </svg>-->
+<!--          <span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full"></span>-->
+<!--        </button>-->
+<!--      </div>-->
+    </header>
+
+    <!-- Page Content -->
+    <main class="flex-1 p-6 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
