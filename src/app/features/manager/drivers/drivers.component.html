@@ -1,0 +1,75 @@
+<div class="drivers-page">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="page-title">Gestion des Chauffeurs</h1>
+    <ui-button
+      variant="primary"
+      icon="plus"
+      (clicked)="onCreateDriver()">
+      Nouveau Chauffeur
+    </ui-button>
+  </div>
+
+  <!-- Alert Messages -->
+  <ui-alert
+    *ngIf="errorMessage()"
+    type="error"
+    [visible]="!!errorMessage()">
+    {{ errorMessage() }}
+  </ui-alert>
+
+  <ui-alert
+    *ngIf="successMessage()"
+    type="success"
+    [visible]="!!successMessage()">
+    {{ successMessage() }}
+  </ui-alert>
+
+  <!-- Filters -->
+  <app-driver-filters
+    [availableZones]="availableZones()"
+    [loading]="loading()"
+    (filtersApplied)="onFiltersApplied($event)"
+    (filtersReset)="onFiltersReset()">
+  </app-driver-filters>
+
+  <!-- Drivers Table -->
+  <app-driver-table
+    [drivers]="drivers()"
+    [availableZones]="availableZones()"
+    [loading]="loading()"
+    (view)="onViewDriver($event)"
+    (edit)="onEditDriver($event)"
+    (delete)="onDeleteDriver($event)">
+  </app-driver-table>
+
+  <!-- Pagination -->
+  <ui-pagination
+    *ngIf="totalElements() > 0"
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    [totalItems]="totalElements()"
+    [pageSize]="pageSize"
+    (pageChanged)="onPageChange($event)">
+  </ui-pagination>
+
+  <!-- Driver Form Modal -->
+  <app-driver-form
+    *ngIf="showForm()"
+    [driver]="selectedDriver() || undefined"
+    [availableZones]="availableZones()"
+    [isEdit]="isEditMode()"
+    (save)="onSaveDriver($event)"
+    (cancel)="closeForm()">
+  </app-driver-form>
+
+  <!-- Driver Details Modal -->
+  <app-driver-details-modal
+    *ngIf="showDetails()"
+    [driver]="selectedDriver() || undefined"
+    [availableZones]="availableZones()"
+    [visible]="showDetails()"
+    (closed)="closeDetails()"
+    (edit)="onEditDriver($event)">
+  </app-driver-details-modal>
+</div>
