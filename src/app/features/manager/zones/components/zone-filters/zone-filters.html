@@ -1,0 +1,35 @@
+<!-- Filters Card -->
+<div class="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-lg shadow-sm p-6 mb-6">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-lg font-semibold text-gray-900 dark:text-gray-100">
+      <i class="fas fa-filter mr-2 text-primary"></i>
+      Filtres
+    </h2>
+  </div>
+
+  <form [formGroup]="filtersForm" class="space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+      <!-- Search Input -->
+      <div class="md:col-span-2">
+        <ui-input
+          label="Rechercher"
+          placeholder="Nom de zone, code postal..."
+          leftIcon="fas fa-search"
+          formControlName="searchTerm"
+        ></ui-input>
+      </div>
+
+      <!-- Reset Button -->
+      <div>
+        <ui-button
+          variant="secondary"
+          icon="fas fa-undo"
+          (clicked)="onReset()"
+          [disabled]="loading"
+        >
+          Réinitialiser
+        </ui-button>
+      </div>
+    </div>
+  </form>
+</div>

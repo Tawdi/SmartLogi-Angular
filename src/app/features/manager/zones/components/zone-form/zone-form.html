@@ -1,0 +1,38 @@
+<ui-modal
+  [visible]="true"
+  [title]="isEdit ? 'Modifier la Zone' : 'Nouvelle Zone'"
+  size="md"
+  (closed)="onCancel()"
+>
+  <form [formGroup]="zoneForm" (ngSubmit)="onSubmit()" class="space-y-6">
+    <ui-input
+      label="Nom de la zone"
+      placeholder="Entrez le nom de la zone"
+      formControlName="name"
+      [required]="true"
+      [error]="nameControl?.invalid && nameControl?.touched ? getNameError() : undefined"
+    ></ui-input>
+
+    <ui-input
+      label="Code Postal"
+      placeholder="Ex: 1000"
+      formControlName="codePostal"
+      [required]="true"
+      [error]="codePostalControl?.invalid && codePostalControl?.touched ? getCodePostalError() : undefined"
+    ></ui-input>
+  </form>
+
+  <div class="flex gap-3 pt-3">
+    <ui-button variant="secondary" (clicked)="onCancel()">
+      Annuler
+    </ui-button>
+    <ui-button
+      variant="primary"
+      [loading]="loading()"
+      [disabled]="zoneForm.invalid"
+      (clicked)="onSubmit()"
+    >
+      {{ isEdit ? 'Modifier' : 'Créer' }}
+    </ui-button>
+  </div>
+</ui-modal>

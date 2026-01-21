@@ -1,0 +1,103 @@
+<div class="container mx-auto p-4 lg:p-6 space-y-6">
+
+  <!-- Success/Error Messages -->
+  <ui-alert *ngIf="successMessage()" type="success" [visible]="!!successMessage()">
+    {{ successMessage() }}
+  </ui-alert>
+
+  <ui-alert *ngIf="errorMessage()" type="error" [visible]="!!errorMessage()">
+    {{ errorMessage() }}
+  </ui-alert>
+
+  <!-- Header Section -->
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+    <div>
+      <h2 class="text-2xl lg:text-3xl font-bold text-gray-800 dark:text-gray-100 font-poppins">
+        Gestion des Zones
+      </h2>
+      <p class="text-gray-600 dark:text-gray-400 mt-1">
+        {{ totalElements() }} zone{{ totalElements() !== 1 ? 's' : '' }} au total
+      </p>
+    </div>
+    <ui-button
+      variant="primary"
+      icon="fas fa-plus"
+      (clicked)="openCreateForm()"
+      class="shadow-md hover:shadow-lg hover:scale-105 transition-all duration-200"
+    >
+      Nouvelle Zone
+    </ui-button>
+  </div>
+
+  <!-- Filters Component -->
+  <app-zone-filters
+    [filters]="filters()"
+    [loading]="loading()"
+    (filtersApplied)="onFiltersApplied($event)"
+    (filtersReset)="onFiltersReset()"
+  ></app-zone-filters>
+
+  <!-- Zones Table Component -->
+  <app-zone-table
+    [zones]="zones()"
+    [loading]="loading()"
+    (view)="openDetails($event)"
+    (edit)="openEditForm($event)"
+    (delete)="onDeleteZone($event)"
+  ></app-zone-table>
+
+  <!-- Pagination -->
+  <div *ngIf="totalPages() > 1" class="flex flex-col sm:flex-row justify-between items-center gap-4 py-4 px-6 bg-white dark:bg-card rounded-xl border border-gray-200 dark:border-border">
+    <!-- Page Info -->
+    <div class="order-2 sm:order-1">
+      <p class="text-sm text-gray-600 dark:text-gray-400">
+        Affichage {{ (currentPage() * pageSize) + 1 }} à {{ Math.min((currentPage() + 1) * pageSize, totalElements()) }}
+        sur {{ totalElements() }} zone{{ totalElements() !== 1 ? 's' : '' }}
+      </p>
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="order-1 sm:order-2">
+      <div class="flex items-center gap-1">
+        <ui-button
+          variant="secondary"
+          size="sm"
+          [disabled]="currentPage() === 0"
+          (clicked)="goToPreviousPage()"
+          icon="fas fa-chevron-left"
+        ></ui-button>
+
+        <!-- Page numbers (simplified for now) -->
+        <span class="px-3 py-1 text-sm text-gray-600 dark:text-gray-400">
+          Page {{ currentPage() + 1 }} sur {{ totalPages() }}
+        </span>
+
+        <ui-button
+          variant="secondary"
+          size="sm"
+          [disabled]="currentPage() === totalPages() - 1"
+          (clicked)="goToNextPage()"
+          icon="fas fa-chevron-right"
+        ></ui-button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zone Form Modal -->
+  <app-zone-form
+    *ngIf="showForm()"
+    [zone]="selectedZone() || undefined"
+    [isEdit]="isEditMode()"
+    (save)="onSaveZone($event)"
+    (cancel)="closeForm()"
+  ></app-zone-form>
+
+  <!-- Zone Details Modal -->
+  <app-zone-details-modal
+    [visible]="showDetails()"
+    [zone]="selectedZone() || undefined"
+    (closed)="closeDetails()"
+    (edit)="onEditFromDetails($event)"
+  ></app-zone-details-modal>
+
+</div>
