@@ -1,0 +1,80 @@
+<div class="bg-white dark:bg-card rounded-xl shadow-custom border border-gray-200 dark:border-border overflow-hidden">
+  <div class="p-6 pb-2">
+    <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 font-poppins">
+      Filtres
+    </h3>
+  </div>
+  <div class="p-6 pt-4">
+    <form [formGroup]="filterForm" class="space-y-6 w-full lg:w-2/3">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Statut Filter -->
+        <div class="w-full">
+          <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">Statut</label>
+          <select formControlName="statut"
+                  class="w-full rounded-lg border border-border bg-background p-2.5 text-sm text-foreground focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary">
+            <option value="">Tous les statuts</option>
+            @for (status of statusOptions; track status.value) {
+              <option [value]="status.value">{{ status.label }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Priorité Filter -->
+        <div class="w-full">
+          <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">Priorité</label>
+          <select formControlName="priorite"
+                  class="w-full rounded-lg border border-border bg-background p-2.5 text-sm text-foreground focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary">
+            <option value="">Toutes les priorités</option>
+            @for (priority of priorityOptions; track priority.value) {
+              <option [value]="priority.value">{{ priority.label }}</option>
+            }
+          </select>
+        </div>
+
+        <!-- Zone Filter -->
+        <div class="w-full">
+          <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">Zone</label>
+          <input type="text" formControlName="zone"
+                 placeholder="Rechercher par zone"
+                 class="w-full rounded-lg border border-border bg-background p-2.5 text-sm text-foreground placeholder-muted-foreground focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary">
+        </div>
+
+        <!-- Référence Filter -->
+        <div class="w-full">
+          <label class="block text-sm text-gray-700 dark:text-gray-300 mb-1">Référence</label>
+          <input type="text" formControlName="reference"
+                 placeholder="Rechercher par référence"
+                 class="w-full rounded-lg border border-border bg-background p-2.5 text-sm text-foreground placeholder-muted-foreground focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button
+          class="flex items-center gap-2 px-5 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors duration-200 font-medium shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          (click)="applyFilters()"
+          [disabled]="loading">
+          @if (loading) {
+            <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+          }
+          @if (!loading) {
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+          }
+          <span>Rechercher</span>
+        </button>
+        <button
+          class="flex items-center gap-2 px-4 py-2.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors duration-200 font-medium border border-red-200 dark:border-red-800"
+          (click)="resetFilters()">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+          </svg>
+          Réinitialiser
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

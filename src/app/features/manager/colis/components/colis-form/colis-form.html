@@ -1,0 +1,290 @@
+<!-- Colis Form Component -->
+<div class="max-w-4xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700">
+  <!-- Form Header -->
+  <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+    <h3 class="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+      <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+      </svg>
+      {{ isEdit ? 'Modifier le colis' : 'Nouveau colis' }}
+    </h3>
+    <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+      {{ isEdit ? 'Modifiez les informations du colis ci-dessous' : 'Remplissez les informations pour créer un nouveau colis' }}
+    </p>
+  </div>
+
+  <!-- Form Content -->
+  <form [formGroup]="colisForm" (ngSubmit)="onSubmit()" class="p-6 space-y-6">
+
+    <!-- Basic Information Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <h4 class="text-lg font-medium text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 pb-2">
+          Informations de base
+        </h4>
+
+        <!-- Reference -->
+        <div>
+          <label for="reference" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Référence *
+          </label>
+          <input
+            id="reference"
+            type="text"
+            formControlName="reference"
+            placeholder="REF-2024-001"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('reference')"
+          />
+          @if (getFieldError('reference')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              {{ getFieldError('reference') }}
+            </div>
+          }
+        </div>
+
+        <!-- Weight -->
+        <div>
+          <label for="poids" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Poids (kg) *
+          </label>
+          <input
+            id="poids"
+            type="number"
+            step="0.1"
+            min="0.1"
+            max="1000"
+            formControlName="poids"
+            placeholder="1.5"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('poids')"
+          />
+          @if (getFieldError('poids')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              {{ getFieldError('poids') }}
+            </div>
+          }
+        </div>
+
+        <!-- Priority -->
+        <div>
+          <label for="priorite" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Priorité *
+          </label>
+          <select
+            id="priorite"
+            formControlName="priorite"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('priorite')"
+          >
+            @for (priorite of prioriteOptions; track priorite) {
+              <option [value]="priorite">{{ getPrioriteLabel(priorite) }}</option>
+            }
+          </select>
+          @if (getFieldError('priorite')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400">{{ getFieldError('priorite') }}</div>
+          }
+        </div>
+      </div>
+
+      <!-- Parties and Zone Section -->
+      <div class="space-y-4">
+        <h4 class="text-lg font-medium text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 pb-2">
+          Expéditeur & Destinataire
+        </h4>
+
+        <!-- Sender -->
+        <div>
+          <label for="expediteurId" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Expéditeur *
+          </label>
+          <select
+            id="expediteurId"
+            formControlName="expediteurId"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('expediteurId')"
+          >
+            <option value="">Sélectionnez un expéditeur</option>
+            @for (client of clients(); track client.id) {
+              <option [value]="client.id">{{ client.firstName }} {{ client.lastName }} ({{ client.email }})</option>
+            }
+          </select>
+          @if (getFieldError('expediteurId')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400">{{ getFieldError('expediteurId') }}</div>
+          }
+        </div>
+
+        <!-- Recipient -->
+        <div>
+          <label for="destinataireId" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Destinataire *
+          </label>
+          <select
+            id="destinataireId"
+            formControlName="destinataireId"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('destinataireId')"
+          >
+            <option value="">Sélectionnez un destinataire</option>
+            @for (recipient of recipients(); track recipient.id) {
+              <option [value]="recipient.id">{{ recipient.firstName }} {{ recipient.lastName }} ({{ recipient.email }})</option>
+            }
+          </select>
+          @if (getFieldError('destinataireId')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400">{{ getFieldError('destinataireId') }}</div>
+          }
+        </div>
+
+        <!-- Zone -->
+        <div>
+          <label for="zoneId" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Zone de livraison *
+          </label>
+          <select
+            id="zoneId"
+            formControlName="zoneId"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('zoneId')"
+          >
+            <option value="">Sélectionnez une zone</option>
+            @for (zone of zones(); track zone.id) {
+              <option [value]="zone.id">{{ zone.name }} - {{ zone.codePostal }}</option>
+            }
+          </select>
+          @if (getFieldError('zoneId')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400">{{ getFieldError('zoneId') }}</div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label for="description" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        Description *
+      </label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="3"
+        placeholder="Description détaillée du contenu du colis..."
+        class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200 resize-none"
+        [class.border-red-500]="getFieldError('description')"
+      ></textarea>
+      @if (getFieldError('description')) {
+        <div class="mt-1 text-sm text-red-600 dark:text-red-400 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          {{ getFieldError('description') }}
+        </div>
+      }
+    </div>
+
+    <!-- Delivery Address Section -->
+    <div class="space-y-4">
+      <h4 class="text-lg font-medium text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 pb-2">
+        Adresse de livraison
+      </h4>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Street -->
+        <div class="md:col-span-2">
+          <label for="rue" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Rue (optionnel)
+          </label>
+          <input
+            id="rue"
+            type="text"
+            formControlName="rue"
+            placeholder="123 Rue de la République"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('rue')"
+          />
+          @if (getFieldError('rue')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400">{{ getFieldError('rue') }}</div>
+          }
+        </div>
+
+        <!-- Postal Code -->
+        <div>
+          <label for="codePostal" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Code postal *
+          </label>
+          <input
+            id="codePostal"
+            type="text"
+            formControlName="codePostal"
+            placeholder="75001"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('codePostal')"
+          />
+          @if (getFieldError('codePostal')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400">{{ getFieldError('codePostal') }}</div>
+          }
+        </div>
+
+        <!-- City -->
+        <div class="md:col-span-2">
+          <label for="ville" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+            Ville *
+          </label>
+          <input
+            id="ville"
+            type="text"
+            formControlName="ville"
+            placeholder="Paris"
+            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-red-500]="getFieldError('ville')"
+          />
+          @if (getFieldError('ville')) {
+            <div class="mt-1 text-sm text-red-600 dark:text-red-400">{{ getFieldError('ville') }}</div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Manager Section -->
+    <div>
+      <app-product-manager
+        [products]="selectedProducts()"
+        (productsChange)="onProductsChange($event)">
+      </app-product-manager>
+    </div>
+
+    <!-- Form Actions -->
+    <div class="flex flex-col sm:flex-row gap-3 pt-6 border-t border-gray-200 dark:border-gray-700">
+      <button
+        type="button"
+        (click)="onCancel()"
+        class="px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-all duration-200 font-medium">
+        <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+        Annuler
+      </button>
+
+      <button
+        type="submit"
+        [disabled]="loading() || colisForm.invalid"
+        class="px-8 py-3 bg-primary hover:bg-primary/90 disabled:bg-gray-400 disabled:cursor-not-allowed text-white rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all duration-200 font-medium shadow-md hover:shadow-lg disabled:shadow-none flex items-center justify-center gap-2">
+        @if (loading()) {
+          <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+          <span>{{ isEdit ? 'Modification...' : 'Création...' }}</span>
+        } @else {
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+          </svg>
+          <span>{{ isEdit ? 'Modifier le colis' : 'Créer le colis' }}</span>
+        }
+      </button>
+    </div>
+  </form>
+</div>

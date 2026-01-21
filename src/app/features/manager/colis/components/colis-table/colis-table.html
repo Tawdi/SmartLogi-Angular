@@ -1,0 +1,130 @@
+<div class="bg-white dark:bg-card rounded-xl shadow-custom border border-gray-200 dark:border-border overflow-hidden">
+  <div class="p-0 relative min-h-[400px]">
+    <!-- Loading State -->
+    @if (loading) {
+      <div class="absolute inset-0 bg-white/80 dark:bg-card/80 backdrop-blur-sm flex flex-col items-center justify-center z-10">
+        <svg class="w-12 h-12 text-primary animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <p class="mt-4 text-gray-600 dark:text-gray-300 font-medium">Chargement des colis...</p>
+      </div>
+    }
+
+    <!-- Table -->
+    @if (!loading) {
+      @if (colisList.length > 0) {
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse min-w-[1200px]">
+            <thead>
+            <tr>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Référence
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Poids (kg)
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Description
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Statut
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Priorité
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Expéditeur
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Livreur
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Destinataire
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Zone
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Adresse
+              </th>
+              <th class="px-6 py-4 text-left text-sm font-semibold text-gray-700 dark:text-gray-300 bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-border">
+                Actions
+              </th>
+            </tr>
+            </thead>
+            <tbody>
+              @for (colis of colisList; track colis.id) {
+                <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors duration-150">
+                  <!-- Reference Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border">
+                        <span class="font-medium text-gray-900 dark:text-gray-100 font-mono bg-gray-100 dark:bg-gray-800 px-3 py-1 rounded-md text-sm">
+                          {{ colis.reference }}
+                        </span>
+                  </td>
+                  <!-- Poids Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border text-gray-700 dark:text-gray-300">
+                    {{ colis.poids | number:'1.2-2' }}
+                  </td>
+                  <!-- Description Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border text-gray-600 dark:text-gray-400 max-w-xs truncate">
+                    {{ colis.description || 'Aucune description' }}
+                  </td>
+                  <!-- Statut Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border">
+                    <app-status-badge [status]="colis.statut" />
+                  </td>
+                  <!-- Priorité Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border">
+                    <app-priority-badge [priority]="colis.priorite" />
+                  </td>
+                  <!-- Expéditeur Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border text-gray-700 dark:text-gray-300">
+                    {{ colis.expediteur.firstName || 'N/A' }}
+                  </td>
+                  <!-- Livreur Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border">
+                    @if (colis.livreur?.firstName) {
+                      <span class="text-gray-700 dark:text-gray-300">{{ colis.livreur?.firstName }}</span>
+                    } @else {
+                      <span class="text-gray-500 dark:text-gray-400 italic">Non assigné</span>
+                    }
+                  </td>
+                  <!-- Destinataire Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border text-gray-700 dark:text-gray-300">
+                    {{ colis.destinataire.firstName || 'N/A' }}
+                  </td>
+                  <!-- Zone Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border text-gray-700 dark:text-gray-300">
+                    {{ colis.zone.name || 'N/A' }}
+                  </td>
+                  <!-- Adresse Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border">
+                    @if (colis.adresseLivraison) {
+                      <div class="text-gray-700 dark:text-gray-300">{{ colis.adresseLivraison.rue }}</div>
+                      <div class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                        {{ colis.adresseLivraison.ville }}, {{ colis.adresseLivraison.codePostal }}
+                      </div>
+                    } @else {
+                      <span class="text-gray-500 dark:text-gray-400 italic">Aucune adresse</span>
+                    }
+                  </td>
+                  <!-- Actions Cell -->
+                  <td class="px-6 py-4 border-b border-gray-200 dark:border-border">
+                    <app-colis-actions
+                      [colisId]="colis.id"
+                      (viewDetails)="onViewDetails($event)"
+                      (edit)="onEdit($event)"
+                      (delete)="onDelete($event)" />
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <app-empty-state />
+      }
+    }
+  </div>
+</div>
