@@ -1,50 +1,87 @@
-<div
-  class="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 px-4 py-12">
+<!-- Login Page -->
+<div class="min-h-screen bg-gradient-to-br from-background via-muted/20 to-background flex items-center justify-center px-4 py-12 font-poppins">
   <div class="w-full max-w-md">
-    <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-10">
-      <div class="text-center mb-8">
-        <h1 class="text-3xl font-bold text-gray-900">SmartLogi SDMS</h1>
-        <p class="mt-2 text-gray-600">Connexion à votre espace logistique</p>
+    <!-- Logo Section -->
+    <div class="text-center mb-8 animate-fade-in-down">
+      <div class="w-16 h-16 bg-gradient-to-r from-primary to-primary/80 rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+        <span class="text-white font-bold text-2xl">SD</span>
       </div>
+      <h1 class="text-3xl md:text-4xl font-bold text-foreground">SmartLogi</h1>
+      <p class="mt-2 text-muted-foreground">Connexion à votre espace logistique</p>
+    </div>
 
+    <!-- Login Form -->
+    <div class="bg-card rounded-2xl shadow-xl p-8 md:p-10 border border-border animate-fade-in-up">
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-6">
-        <!-- Email -->
+
+        <!-- Username Field -->
         <div>
-          <label for="username" class="block text-sm font-medium text-gray-700 mb-1">
-            UserName
+          <label for="username" class="block text-sm font-medium text-card-foreground mb-2">
+            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+            </svg>
+            Nom d'utilisateur
           </label>
           <input
-            id="email"
+            id="username"
             type="text"
             formControlName="username"
-            placeholder="gestionnaire@smartlogi.com"
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-            [class.border-red-500]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+            placeholder="votre.email@smartlogi.com"
+            class="w-full px-4 py-3 border border-border rounded-lg bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+            [class.border-destructive]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+            [class.ring-destructive]="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
           />
           @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
-            <div class="mt-1 text-sm text-red-600 min-h-[20px]">
+            <div class="mt-2 text-sm text-destructive min-h-[20px] flex items-center">
+              <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
               @if (loginForm.get('username')?.hasError('required')) {
-                <span>L'email est requis</span>
+                <span>Le nom d'utilisateur est requis</span>
               }
             </div>
           }
         </div>
 
-        <!-- Mot de passe -->
+        <!-- Password Field -->
         <div>
-          <label for="password" class="block text-sm font-medium text-gray-700 mb-1">
+          <label for="password" class="block text-sm font-medium text-card-foreground mb-2">
+            <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+            </svg>
             Mot de passe
           </label>
-          <input
-            id="password"
-            type="password"
-            formControlName="password"
-            placeholder="••••••••"
-            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
-            [class.border-red-600]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
-          />
+          <div class="relative">
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••••••"
+              class="w-full px-4 py-3 pr-12 border border-border rounded-lg bg-background text-foreground placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-all duration-200"
+              [class.border-destructive]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+              [class.ring-destructive]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+            />
+            <button
+              type="button"
+              (click)="togglePasswordVisibility()"
+              class="absolute inset-y-0 right-0 pr-3 flex items-center text-muted-foreground hover:text-foreground transition-colors">
+              @if (showPassword) {
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
+                </svg>
+              } @else {
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.543 7-1.275 4.057-5.064 7-9.543 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+              }
+            </button>
+          </div>
           @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
-            <div class="mt-1 text-sm text-red-600 min-h-[20px]">
+            <div class="mt-2 text-sm text-destructive min-h-[20px] flex items-center">
+              <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
               @if (loginForm.get('password')?.hasError('required')) {
                 <span>Le mot de passe est requis</span>
               }
@@ -55,27 +92,55 @@
           }
         </div>
 
-        <!-- Message d'erreur global -->
+
+        <!-- Error Message -->
         @if (errorMessage) {
-          <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-center font-medium">
-            {{ errorMessage }}
+          <div class="bg-destructive/10 border border-destructive/20 text-destructive p-4 rounded-lg animate-fade-in-up">
+            <div class="flex items-center space-x-2">
+              <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="font-medium">{{ errorMessage }}</span>
+            </div>
           </div>
         }
 
-
-        <!-- Bouton Submit -->
+        <!-- Submit Button -->
         <button
           type="submit"
           [disabled]="loading || loginForm.invalid"
-          class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold rounded-lg transition flex items-center justify-center gap-3 shadow-lg">
+          class="w-full py-4 bg-primary hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground text-primary-foreground font-semibold rounded-lg transition-all duration-200 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl hover:scale-[1.02] disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-lg">
           @if (!loading) {
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+            </svg>
             <span>Se connecter</span>
           } @else {
-            <div class="w-6 h-6 border-4 border-white border-t-transparent rounded-full animate-spin"></div>
+            <div class="w-6 h-6 border-3 border-primary-foreground border-t-transparent rounded-full animate-spin"></div>
+            <span>Connexion...</span>
           }
         </button>
       </form>
 
+      <!-- Back to Home -->
+      <div class="mt-8 text-center">
+        <a routerLink="/" class="inline-flex items-center text-muted-foreground hover:text-primary transition-colors text-sm">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+          </svg>
+          Retour à l'accueil
+        </a>
+      </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="mt-8 text-center animate-fade-in-up">
+      <p class="text-sm text-muted-foreground">
+        Pas encore de compte ?
+        <a routerLink="/register" class="text-primary hover:text-primary/80 transition-colors font-medium">
+          Créer un compte
+        </a>
+      </p>
     </div>
   </div>
 </div>

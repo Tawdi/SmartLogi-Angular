@@ -1,112 +1,17 @@
-<div class="min-h-screen flex flex-col">
-  <!-- Navigation -->
-  <nav class="bg-white shadow-lg">
-    <div class="container mx-auto px-4">
-      <div class="flex justify-between items-center h-16">
-        <!-- Logo -->
-        <div class="flex items-center">
-          <a routerLink="/" class="flex items-center space-x-3">
-            <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
-              <span class="text-white font-bold text-xl">SD</span>
-            </div>
-            <span class="text-xl font-bold text-gray-900">SDMS</span>
-          </a>
-        </div>
+<div class="public-layout">
+  <!-- Skip to main content for accessibility -->
+  <a href="#main-content" class="skip-link">
+    Aller au contenu principal
+  </a>
 
-        <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center space-x-8">
-          <a routerLink="/" routerLinkActive="text-primary-600"
-             class="text-gray-700 hover:text-primary-600 transition-colors">
-            Home
-          </a>
-          <a routerLink="/about" routerLinkActive="text-primary-600"
-             class="text-gray-700 hover:text-primary-600 transition-colors">
-            About Us
-          </a>
-          <a routerLink="/contact" routerLinkActive="text-primary-600"
-             class="text-gray-700 hover:text-primary-600 transition-colors">
-            Contact
-          </a>
-          @if (!authService.isLoggedIn()) {
-            <a routerLink="/login"
-               class="btn btn-primary">
-              Login
-            </a>
-          } @else {
-            <button (click)="logout()"
-                    class="btn btn-primary bg-red-600 hover:bg-red-700">
-              Logout
-            </button>
-          }
-        </div>
-
-        <!-- Mobile menu button -->
-        <button class="md:hidden" (click)="toggleMobileMenu()">
-          <span class="text-2xl">☰</span>
-        </button>
-      </div>
-
-      <!-- Mobile Menu -->
-      @if (mobileMenuOpen) {
-        <div class="md:hidden py-4 border-t">
-          <div class="flex flex-col space-y-4">
-            <a routerLink="/" class="text-gray-700 hover:text-primary-600">Home</a>
-            <a routerLink="/about" class="text-gray-700 hover:text-primary-600">About Us</a>
-            <a routerLink="/contact" class="text-gray-700 hover:text-primary-600">Contact</a>
-            @if (!authService.isLoggedIn()) {
-              <a routerLink="/login" class="btn btn-primary mt-4">Login</a>
-            } @else {
-              <button (click)="logout()" class="btn btn-primary mt-4 bg-red-600 hover:bg-red-700">Logout</button>
-            }
-          </div>
-        </div>
-      }
-    </div>
-  </nav>
+  <!-- Header -->
+  <app-header></app-header>
 
   <!-- Main Content -->
-  <main class="flex-1">
+  <main id="main-content" class="main-content page-transition">
     <router-outlet></router-outlet>
   </main>
 
   <!-- Footer -->
-  <footer class="bg-gray-800 text-gray-300">
-    <div class="container mx-auto px-4 py-12">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <!-- Company Info -->
-        <div>
-          <h3 class="text-lg font-semibold text-white mb-4">SDMS</h3>
-          <p class="text-sm">
-            Student Data Management System for educational institutions.
-          </p>
-        </div>
-
-        <!-- Quick Links -->
-        <div>
-          <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
-          <ul class="space-y-2">
-            <li><a routerLink="/" class="hover:text-white transition-colors">Home</a></li>
-            <li><a routerLink="/about" class="hover:text-white transition-colors">About Us</a></li>
-            <li><a routerLink="/contact" class="hover:text-white transition-colors">Contact</a></li>
-            <li><a routerLink="/login" class="hover:text-white transition-colors">Login</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact -->
-        <div>
-          <h4 class="text-lg font-semibold text-white mb-4">Contact Us</h4>
-          <ul class="space-y-2 text-sm">
-            <li>Email: info@sdms.com</li>
-            <li>Phone: (123) 456-7890</li>
-            <li>Address: 123 Education St</li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm">
-        <p>&copy; {{ currentYear }} SDMS. All rights reserved.</p>
-      </div>
-    </div>
-  </footer>
+  <app-footer></app-footer>
 </div>

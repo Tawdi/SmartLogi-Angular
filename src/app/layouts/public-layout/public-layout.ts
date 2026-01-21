@@ -1,27 +1,15 @@
-// src/app/layouts/public-layout/public-layout.component.ts
-import {Component, inject, signal} from '@angular/core';
-import {RouterLink, RouterOutlet} from '@angular/router';
-import {CommonModule} from '@angular/common';
-import { Auth } from '../../core/auth/auth';
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { HeaderComponent } from '../../shared/components/header/header';
+import { FooterComponent } from '../../shared/components/footer/footer';
 
 @Component({
   selector: 'app-public-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, CommonModule],
-  templateUrl: './public-layout.html'
+  imports: [RouterOutlet, HeaderComponent, FooterComponent],
+  templateUrl: './public-layout.html',
+  styleUrl: './public-layout.css'
 })
 export class PublicLayoutComponent {
-
-  authService = inject(Auth);
-  mobileMenuOpen = false;
-  currentYear = new Date().getFullYear();
-
-  toggleMobileMenu() {
-    this.mobileMenuOpen = !this.mobileMenuOpen;
-  }
-
-   logout() {
-    this.authService.logout();
-  }
 
 }
