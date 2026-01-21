@@ -1,0 +1,103 @@
+/* Client Table Component Styles */
+
+.table-container {
+  transition: all 0.2s ease-in-out;
+}
+
+.table-header {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+.dark .table-header {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+}
+
+.table-row {
+  transition: all 0.15s ease-in-out;
+  border-left: 4px solid transparent;
+}
+
+.table-row:hover {
+  border-left-color: var(--primary-color);
+  transform: translateX(2px);
+}
+
+.client-avatar {
+  transition: all 0.2s ease-in-out;
+}
+
+.table-row:hover .client-avatar {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.contact-info {
+  transition: all 0.2s ease-in-out;
+}
+
+.address-badge {
+  transition: all 0.2s ease-in-out;
+}
+
+.address-badge:hover {
+  transform: scale(1.05);
+}
+
+.action-buttons {
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.table-row:hover .action-buttons {
+  opacity: 1;
+}
+
+/* Loading animation */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Empty state animation */
+.empty-state-icon {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .table-container {
+    font-size: 0.875rem;
+  }
+
+  .table-row:hover {
+    transform: none;
+    border-left-color: transparent;
+  }
+
+  .contact-info {
+    font-size: 0.75rem;
+  }
+}
+
+/* Dark mode specific styles */
+.dark .table-row {
+  border-color: transparent;
+}
+
+.dark .table-row:hover {
+  background-color: rgba(55, 65, 81, 0.3);
+  border-left-color: var(--primary-color);
+}
