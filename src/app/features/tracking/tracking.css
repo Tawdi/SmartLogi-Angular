@@ -1,0 +1,102 @@
+/* Tracking Component Styles */
+
+.tracking-timeline {
+  position: relative;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: 0.75rem;
+  top: 1.5rem;
+  bottom: -1rem;
+  width: 2px;
+  background: var(--color-muted);
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-completed::before {
+  background: var(--color-primary);
+}
+
+/* Status animations */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.status-active {
+  animation: pulse 2s infinite;
+}
+
+/* Loading animation */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Smooth transitions */
+.tracking-card {
+  transition: all 0.3s ease;
+}
+
+.tracking-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Status color utilities */
+.status-delivered {
+  background: linear-gradient(45deg, #22c55e, #16a34a);
+}
+
+.status-in-transit {
+  background: linear-gradient(45deg, #3b82f6, #2563eb);
+}
+
+.status-shipped {
+  background: linear-gradient(45deg, #eab308, #ca8a04);
+}
+
+.status-preparing {
+  background: linear-gradient(45deg, #f97316, #ea580c);
+}
+
+.status-problem {
+  background: linear-gradient(45deg, #ef4444, #dc2626);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .tracking-timeline {
+    padding-left: 1rem;
+  }
+
+  .timeline-item {
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    left: 0.5rem;
+  }
+}

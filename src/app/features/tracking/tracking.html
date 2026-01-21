@@ -1,0 +1,281 @@
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-primary to-primary/90 text-primary-foreground py-20">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-6 animate-fade-in-down">
+        Suivi de colis
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-primary-foreground/90 animate-fade-in-up">
+        Suivez votre colis en temps réel
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Search Section -->
+<section class="py-16 bg-background">
+  <div class="container mx-auto px-4">
+    <div class="max-w-2xl mx-auto">
+      <div class="bg-card rounded-lg p-8 shadow-lg">
+        <h2 class="text-2xl font-bold text-card-foreground mb-6 text-center">
+          Entrez votre numéro de suivi
+        </h2>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-sm font-medium text-card-foreground mb-2">
+              Numéro de suivi
+            </label>
+            <input
+              type="text"
+              [(ngModel)]="trackingNumber"
+              (keyup.enter)="trackPackage()"
+              class="w-full px-4 py-3 text-lg border border-border rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors"
+              placeholder="Ex: SL123456789"
+              [disabled]="loading()">
+          </div>
+
+          @if (error()) {
+            <div class="bg-destructive/10 border border-destructive/20 text-destructive p-4 rounded-lg">
+              <div class="flex items-center space-x-2">
+                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>{{ error() }}</span>
+              </div>
+            </div>
+          }
+
+          <button
+            (click)="trackPackage()"
+            [disabled]="loading() || !trackingNumber().trim()"
+            class="w-full bg-primary hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground text-primary-foreground font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed">
+            @if (loading()) {
+              <svg class="w-5 h-5 inline mr-2 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+              </svg>
+              Recherche en cours...
+            } @else {
+              <svg class="w-5 h-5 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+              </svg>
+              Suivre le colis
+            }
+          </button>
+
+          <!-- Demo buttons -->
+          <div class="pt-4 border-t border-border">
+            <p class="text-sm text-muted-foreground mb-3 text-center">
+              Essayez avec ces numéros de démonstration :
+            </p>
+            <div class="flex flex-wrap gap-2 justify-center">
+              <button
+                (click)="trackingNumber.set('SL123456789'); trackPackage()"
+                class="px-3 py-1 text-sm bg-muted hover:bg-muted/80 text-muted-foreground rounded transition-colors">
+                SL123456789
+              </button>
+              <button
+                (click)="trackingNumber.set('SL987654321'); trackPackage()"
+                class="px-3 py-1 text-sm bg-muted hover:bg-muted/80 text-muted-foreground rounded transition-colors">
+                SL987654321
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Results Section -->
+@if (trackingInfo()) {
+  <section class="py-16 bg-muted/20">
+    <div class="container mx-auto px-4">
+      <div class="max-w-4xl mx-auto">
+
+        <!-- Package Info Header -->
+        <div class="bg-card rounded-lg p-8 shadow-lg mb-8 animate-fade-in-up">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+            <div>
+              <h3 class="text-2xl font-bold text-card-foreground mb-2">
+                Colis {{ trackingInfo()!.trackingNumber }}
+              </h3>
+              <div class="flex items-center space-x-2 mb-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium text-white {{ getStatusColor(trackingInfo()!.status) }}">
+                  <span class="w-2 h-2 bg-white rounded-full mr-2"></span>
+                  {{ getStatusText(trackingInfo()!.status) }}
+                </span>
+              </div>
+            </div>
+
+            <div class="text-right">
+              <button
+                (click)="resetSearch()"
+                class="inline-flex items-center px-4 py-2 border border-border rounded-lg hover:bg-muted transition-colors">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                Nouvelle recherche
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <div>
+              <h4 class="font-semibold text-card-foreground mb-2">Expéditeur</h4>
+              <p class="text-muted-foreground">{{ trackingInfo()!.sender }}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-card-foreground mb-2">Destinataire</h4>
+              <p class="text-muted-foreground">{{ trackingInfo()!.recipient }}</p>
+            </div>
+            <div>
+              <h4 class="font-semibold text-card-foreground mb-2">Livraison estimée</h4>
+              <p class="text-muted-foreground">{{ trackingInfo()!.estimatedDelivery | date:'dd/MM/yyyy' }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Current Status -->
+        <div class="bg-card rounded-lg p-8 shadow-lg mb-8 animate-fade-in-up">
+          <h4 class="text-xl font-bold text-card-foreground mb-4">
+            Statut actuel
+          </h4>
+          <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 {{ getStatusColor(trackingInfo()!.status) }} rounded-full flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                @switch (trackingInfo()!.status) {
+                  @case ('livre') {
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                  }
+                  @case ('en_transit') {
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  }
+                  @default {
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10"></path>
+                  }
+                }
+              </svg>
+            </div>
+            <div>
+              <h5 class="font-semibold text-card-foreground">{{ trackingInfo()!.currentLocation }}</h5>
+              <p class="text-muted-foreground">{{ getStatusText(trackingInfo()!.status) }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="bg-card rounded-lg p-8 shadow-lg animate-fade-in-up">
+          <h4 class="text-xl font-bold text-card-foreground mb-6">
+            Historique de livraison
+          </h4>
+
+          <div class="space-y-6">
+            @for (event of trackingInfo()!.timeline; track event.date + event.time) {
+              <div class="flex items-start space-x-4">
+                <!-- Timeline indicator -->
+                <div class="flex flex-col items-center">
+                  <div class="w-4 h-4 rounded-full border-2 {{ event.completed ? 'bg-primary border-primary' : 'bg-background border-muted' }}"></div>
+                  @if (!$last) {
+                    <div class="w-px h-8 {{ event.completed ? 'bg-primary' : 'bg-muted' }}"></div>
+                  }
+                </div>
+
+                <!-- Event details -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                      <h5 class="font-semibold {{ event.completed ? 'text-card-foreground' : 'text-muted-foreground' }}">
+                        {{ event.status }}
+                      </h5>
+                      <p class="text-sm {{ event.completed ? 'text-muted-foreground' : 'text-muted-foreground/60' }} mt-1">
+                        {{ event.description }}
+                      </p>
+                      <p class="text-sm {{ event.completed ? 'text-muted-foreground' : 'text-muted-foreground/60' }} mt-1">
+                        📍 {{ event.location }}
+                      </p>
+                    </div>
+                    <div class="text-sm {{ event.completed ? 'text-muted-foreground' : 'text-muted-foreground/60' }} mt-2 sm:mt-0 sm:text-right">
+                      <p>{{ event.date | date:'dd/MM/yyyy' }}</p>
+                      <p>{{ event.time }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+}
+
+<!-- Help Section -->
+<section class="py-16 bg-background">
+  <div class="container mx-auto px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-bold text-foreground mb-4">
+          Besoin d'aide ?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- FAQ -->
+        <div class="bg-card rounded-lg p-6 shadow-lg text-center">
+          <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-card-foreground mb-3">
+            Questions fréquentes
+          </h3>
+          <p class="text-muted-foreground text-sm mb-4">
+            Trouvez des réponses aux questions courantes sur le suivi de colis
+          </p>
+          <a href="#" class="text-primary hover:text-primary/80 text-sm font-medium">
+            Voir la FAQ →
+          </a>
+        </div>
+
+        <!-- Contact -->
+        <div class="bg-card rounded-lg p-6 shadow-lg text-center">
+          <div class="w-12 h-12 bg-primary rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-card-foreground mb-3">
+            Contactez-nous
+          </h3>
+          <p class="text-muted-foreground text-sm mb-4">
+            Notre équipe support est là pour vous aider
+          </p>
+          <a routerLink="/contact" class="text-primary hover:text-primary/80 text-sm font-medium">
+            Nous contacter →
+          </a>
+        </div>
+
+        <!-- Report Problem -->
+        <div class="bg-card rounded-lg p-6 shadow-lg text-center">
+          <div class="w-12 h-12 bg-destructive rounded-lg flex items-center justify-center mx-auto mb-4">
+            <svg class="w-6 h-6 text-destructive-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.86-.833-2.5 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold text-card-foreground mb-3">
+            Signaler un problème
+          </h3>
+          <p class="text-muted-foreground text-sm mb-4">
+            Colis endommagé, retard ou autre problème
+          </p>
+          <a href="#" class="text-destructive hover:text-destructive/80 text-sm font-medium">
+            Signaler →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
