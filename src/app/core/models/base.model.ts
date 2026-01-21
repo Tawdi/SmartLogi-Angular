@@ -1,7 +1,7 @@
 export interface BaseModel<I> {
   id: I,
-  createdAt: Date | string,
-  updatedAt: Date | string
+  createdAt: Date ,
+  updatedAt: Date
 }
 
 export interface BaseStringModel extends BaseModel<string> {

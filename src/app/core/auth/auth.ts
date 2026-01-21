@@ -77,8 +77,8 @@ export class Auth {
   /**
    * Retourne le rôle actuel
    */
-  getRole(): string {
-    return this.roleSig() ?? 'guest';
+  getRole(): string | null {
+    return this.roleSig();
   }
 
 
