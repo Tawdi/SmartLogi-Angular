@@ -1,0 +1,137 @@
+<!-- Header Component -->
+<nav class="bg-white/95 backdrop-blur-sm shadow-lg sticky top-0 z-50 border-b border-border">
+  <div class="container mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a routerLink="/" class="flex items-center space-x-3 group" (click)="closeMobileMenu()">
+          <div class="w-10 h-10 bg-gradient-to-r from-primary to-primary/80 rounded-lg flex items-center justify-center shadow-md group-hover:shadow-lg transition-all duration-200">
+            <span class="text-primary-foreground font-bold text-xl">SD</span>
+          </div>
+          <span class="text-xl font-bold text-foreground group-hover:text-primary transition-colors">SDMS</span>
+        </a>
+      </div>
+
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a routerLink="/"
+           routerLinkActive="text-primary font-medium border-b-2 border-primary"
+           [routerLinkActiveOptions]="{exact: true}"
+           class="text-muted-foreground hover:text-primary transition-all duration-200 py-1 border-b-2 border-transparent hover:border-primary/30">
+          Accueil
+        </a>
+        <a routerLink="/tracking"
+           routerLinkActive="text-primary font-medium border-b-2 border-primary"
+           class="text-muted-foreground hover:text-primary transition-all duration-200 py-1 border-b-2 border-transparent hover:border-primary/30">
+          Suivi colis
+        </a>
+        <a routerLink="/about"
+           routerLinkActive="text-primary font-medium border-b-2 border-primary"
+           class="text-muted-foreground hover:text-primary transition-all duration-200 py-1 border-b-2 border-transparent hover:border-primary/30">
+          À propos
+        </a>
+        <a routerLink="/contact"
+           routerLinkActive="text-primary font-medium border-b-2 border-primary"
+           class="text-muted-foreground hover:text-primary transition-all duration-200 py-1 border-b-2 border-transparent hover:border-primary/30">
+          Contact
+        </a>
+
+        @if (!authService.isLoggedIn()) {
+          <div class="flex items-center space-x-3">
+            <a routerLink="/register"
+               class="border border-primary text-primary hover:bg-primary hover:text-primary-foreground font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+              Inscription
+            </a>
+            <a routerLink="/login"
+               class="bg-primary hover:bg-primary/90 text-primary-foreground font-medium px-6 py-2 rounded-lg transition-all duration-200 hover:shadow-md hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+              Connexion
+            </a>
+          </div>
+        } @else {
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-muted-foreground">Bonjour, Utilisateur</span>
+            <button (click)="logout()"
+                    class="bg-destructive hover:bg-destructive/90 text-destructive-foreground font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-destructive focus:ring-offset-2">
+              Déconnexion
+            </button>
+          </div>
+        }
+      </div>
+
+      <!-- Mobile menu button -->
+      <button class="md:hidden p-2 rounded-lg hover:bg-muted transition-colors"
+              (click)="toggleMobileMenu()"
+              [attr.aria-expanded]="mobileMenuOpen()"
+              aria-label="Toggle navigation menu">
+        <div class="w-6 h-6 flex flex-col justify-center space-y-1">
+          <span class="w-full h-0.5 bg-foreground rounded transition-transform duration-300"
+                [class.rotate-45]="mobileMenuOpen()"
+                [class.translate-y-1.5]="mobileMenuOpen()"></span>
+          <span class="w-full h-0.5 bg-foreground rounded transition-opacity duration-300"
+                [class.opacity-0]="mobileMenuOpen()"></span>
+          <span class="w-full h-0.5 bg-foreground rounded transition-transform duration-300"
+                [class.-rotate-45]="mobileMenuOpen()"
+                [class.-translate-y-1.5]="mobileMenuOpen()"></span>
+        </div>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden overflow-hidden transition-all duration-300 ease-in-out"
+         [class.max-h-96]="mobileMenuOpen()"
+         [class.max-h-0]="!mobileMenuOpen()">
+      <div class="py-4 border-t border-border space-y-4">
+        <a routerLink="/"
+           routerLinkActive="text-primary font-medium bg-primary/10"
+           [routerLinkActiveOptions]="{exact: true}"
+           (click)="closeMobileMenu()"
+           class="block text-muted-foreground hover:text-primary hover:bg-muted px-4 py-2 rounded-lg transition-all duration-200">
+          Accueil
+        </a>
+        <a routerLink="/tracking"
+           routerLinkActive="text-primary font-medium bg-primary/10"
+           (click)="closeMobileMenu()"
+           class="block text-muted-foreground hover:text-primary hover:bg-muted px-4 py-2 rounded-lg transition-all duration-200">
+          Suivi colis
+        </a>
+        <a routerLink="/about"
+           routerLinkActive="text-primary font-medium bg-primary/10"
+           (click)="closeMobileMenu()"
+           class="block text-muted-foreground hover:text-primary hover:bg-muted px-4 py-2 rounded-lg transition-all duration-200">
+          À propos
+        </a>
+        <a routerLink="/contact"
+           routerLinkActive="text-primary font-medium bg-primary/10"
+           (click)="closeMobileMenu()"
+           class="block text-muted-foreground hover:text-primary hover:bg-muted px-4 py-2 rounded-lg transition-all duration-200">
+          Contact
+        </a>
+
+        <div class="pt-4 border-t border-border">
+          @if (!authService.isLoggedIn()) {
+            <div class="space-y-3">
+              <a routerLink="/register"
+                 (click)="closeMobileMenu()"
+                 class="block w-full border border-primary text-primary hover:bg-primary hover:text-primary-foreground font-medium px-4 py-3 rounded-lg transition-all duration-200 text-center">
+                Inscription
+              </a>
+              <a routerLink="/login"
+                 (click)="closeMobileMenu()"
+                 class="block w-full bg-primary hover:bg-primary/90 text-primary-foreground font-medium px-4 py-3 rounded-lg transition-all duration-200 text-center">
+                Connexion
+              </a>
+            </div>
+          } @else {
+            <div class="space-y-3">
+              <p class="text-sm text-muted-foreground px-4">Bonjour, {{ authService.getRole() || 'Utilisateur' }}</p>
+              <button (click)="logout()"
+                      class="block w-full bg-destructive hover:bg-destructive/90 text-destructive-foreground font-medium px-4 py-3 rounded-lg transition-all duration-200">
+                Déconnexion
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

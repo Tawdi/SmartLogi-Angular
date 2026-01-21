@@ -1,0 +1,80 @@
+/* Footer Component Styles */
+.footer-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary) 100%);
+}
+
+/* Smooth hover animations */
+.footer-link {
+  transition: all 0.2s ease-in-out;
+}
+
+.footer-link:hover {
+  transform: translateX(4px);
+}
+
+/* Social icons hover effect */
+.social-icon {
+  transition: all 0.2s ease-in-out;
+}
+
+.social-icon:hover {
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Service list items animation */
+.service-item {
+  transition: all 0.2s ease-in-out;
+}
+
+.service-item:hover {
+  transform: translateX(2px);
+}
+
+/* Contact info hover effects */
+.contact-item {
+  transition: all 0.2s ease-in-out;
+}
+
+.contact-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 8px;
+  margin: -8px;
+}
+
+/* Legal links hover */
+.legal-link {
+  position: relative;
+}
+
+.legal-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+.legal-link:hover::after {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .footer-grid {
+    gap: 2rem;
+  }
+
+  .social-links {
+    justify-content: center;
+  }
+
+  .legal-links {
+    flex-direction: column;
+    space-y: 2;
+  }
+}
